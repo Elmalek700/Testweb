@@ -2,49 +2,130 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<title>تسجيل حضور وغياب</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مولد زخارف ببجي</title>
 <style>
-    body { font-family: Arial; padding: 20px; background:#f7f7f7; }
-    .card { background:#fff; padding:20px; border-radius:12px; box-shadow:0 0 10px #0002; }
-    input, button { width:100%; padding:10px; margin:8px 0; border-radius:8px; border:1px solid #ccc; }
-    button { background:#2196f3; color:white; font-size:16px; border:none; }
-    #main { display:none; }
+body {
+  font-family: Arial, sans-serif;
+  background: #1e1e2f;
+  color: #fff;
+  margin:0;
+  padding:0;
+}
+.container {
+  max-width: 800px;
+  margin: 30px auto;
+  background: #2c2c3f;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+h1,h2 { text-align:center; }
+input[type="text"] {
+  width:100%;
+  padding:10px;
+  border-radius:5px;
+  border:none;
+  margin-bottom:10px;
+  font-size:16px;
+}
+button {
+  padding:10px 20px;
+  border:none;
+  border-radius:5px;
+  background: #ff4d4d;
+  color:white;
+  cursor:pointer;
+  margin:5px;
+}
+button:hover { opacity:0.8; transition:0.3s; }
+.symbols {
+  display:flex;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+.symbol-card {
+  background:#3a3a5a;
+  margin:5px;
+  padding:10px;
+  border-radius:8px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-width:60px;
+  animation: fadeIn 0.5s ease;
+}
+.symbol-card span { font-size:18px; margin-right:10px; }
+.footer {
+  margin-top:30px;
+  padding:15px;
+  background:#22223b;
+  border-radius:10px;
+  text-align:center;
+  line-height:1.6;
+  font-size:14px;
+  color:#ccc;
+}
+@keyframes fadeIn {
+  0% {opacity:0; transform:translateY(10px);}
+  100% {opacity:1; transform:translateY(0);}
+}
 </style>
 </head>
 <body>
 
-<div class="card" id="login">
-    <h2>تسجيل الدخول</h2>
-    <input id="username" placeholder="أدخل اسمك">
-    <input id="password" placeholder="كلمة المرور" type="password">
-    <button onclick="login()">دخول</button>
+<div class="container">
+<h1>مولد زخارف ببجي</h1>
+<input type="text" id="nickname" placeholder="اكتب اسمك هنا">
+<button onclick="decorate()">زخرف الاسم</button>
+
+<div class="symbols" id="symbols"></div>
+
+<div style="margin-top:10px; text-align:center;">
+  <button onclick="delAll()">DEL-all</button>
 </div>
 
-<div class="card" id="main">
-    <h2 id="welcome"></h2>
-    <input id="student" placeholder="اسم الطالب">
-    <button onclick="mark('حاضر')">حضور</button>
-    <button onclick="mark('غياب')">غياب</button>
-    <h2 id="result"></h2>
+<div class="footer">
+اكتشف أفضل طرق زخرفة ببجي بالرموز والأشكال المميزة التي تجعل اسمك فريدًا داخل اللعبة. يوفر مولد الزخرفة تشكيلة متنوعة من الأشكال الكبيرة والصغيرة، مع رموز جذابة تضيف لمسة إبداعية لاسمك. احصل على زخرفة فورية تناسب جميع الأذواق وتجعل اسمك يبرز بين اللاعبين.
+</div>
 </div>
 
 <script>
-function login() {
-    let pass = document.getElementById("password").value;
-    let user = document.getElementById("username").value;
+const symbolsList = [
+"DEL","copy","卄","个","义","艾","父","炎","大","人","本","숬","梦","乡","彡","帝","金","气","卍",
+"亗","三","『』","〘〙","【】","《》","「」","丨","シ","ツ","ヅ","々","〩","ズ","き","丶","×","メ","乄",
+"ヤ","░","᭄","ϟ","√","☬","࿇","✿","★","¤","፦","•","*","٭","。","‘","۝","♥","٪","乀","ノ","一",
+"乛","๛","れ","の","❂","冬","īlī","❃","✶","く","ॐ","£"
+];
 
-    if (pass === "Hamzass1") {
-        document.getElementById("login").style.display = "none";
-        document.getElementById("main").style.display = "block";
-        document.getElementById("welcome").innerText = "مرحباً " + user;
-    } else {
-        alert("كلمة المرور غلط");
-    }
+function decorate() {
+  const nickname = document.getElementById('nickname').value.trim();
+  const symbolsDiv = document.getElementById('symbols');
+  symbolsDiv.innerHTML = '';
+  
+  symbolsList.forEach(sym => {
+    const div = document.createElement('div');
+    div.className = 'symbol-card';
+    const span = document.createElement('span');
+    span.textContent = nickname ? `${sym}${nickname}${sym}` : sym;
+    const copyBtn = document.createElement('button');
+    copyBtn.textContent = 'نسخ';
+    copyBtn.onclick = () => {
+      navigator.clipboard.writeText(span.textContent);
+      alert('تم النسخ: ' + span.textContent);
+    };
+    const delBtn = document.createElement('button');
+    delBtn.textContent = 'DEL';
+    delBtn.onclick = () => div.remove();
+    div.appendChild(span);
+    div.appendChild(copyBtn);
+    div.appendChild(delBtn);
+    symbolsDiv.appendChild(div);
+  });
 }
 
-function mark(status) {
-    let name = document.getElementById("student").value;
-    document.getElementById("result").innerText = name + " — " + status;
+function delAll() {
+  document.getElementById('symbols').innerHTML = '';
 }
 </script>
 
